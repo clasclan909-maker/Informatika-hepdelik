@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05110a">
+  <title>Mekdep Informatika Portaly</title>
+  <style>
+    :root {
+      --bg-dark: #05110a;
+      --bg-card: rgba(10, 28, 17, 0.78);
+      --bg-elevated: rgba(16, 44, 27, 0.85);
+      --green-main: #16a34a;
+      --green-bright: #22c55e;
+      --green-deep: #064e3b;
+      --yellow-active: #eab308;
+      --yellow-bright: #facc15;
+      --text-main: #f0fdf4;
+      --text-muted: #86efac;
+      --border-green: rgba(34, 197, 94, 0.34);
+      --danger: #ef4444;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: rgba(250, 204, 21, 0.35);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: rgba(250, 204, 21, 0.35);
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: #040d07;
+      color: var(--text-main);
+      min-height: 100dvh;
+      line-height: 1.55;
+      touch-action: manipulation;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(22, 163, 74, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(21, 128, 61, 0.22) 0%, transparent 50%),
+        linear-gradient(165deg, #030a06 0%, #07190f 55%, #030905 100%);
+      padding-bottom: calc(64px + var(--safe-bottom));
+      transition: background 0.6s ease;
+    }
+
+    body.maral-theme {
+      background:
+        linear-gradient(180deg, rgba(42, 8, 28, 0.32) 0%, rgba(74, 14, 46, 0.45) 100%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='loveSky' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23ff758c'/><stop offset='50%25' stop-color='%23ff7eb3'/><stop offset='100%25' stop-color='%23fad0c4'/></linearGradient><linearGradient id='loveHill' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23f43f5e' stop-opacity='0.55'/><stop offset='100%25' stop-color='%23881337' stop-opacity='0.85'/></linearGradient></defs><rect width='1440' height='900' fill='url(%23loveSky)'/><circle cx='720' cy='430' r='290' fill='%23fff1f2' opacity='0.22'/><circle cx='720' cy='430' r='195' fill='%23ffe4e6' opacity='0.28'/><path d='M0,660 Q360,590 720,665 T1440,635 L1440,900 L0,900 Z' fill='url(%23loveHill)'/><path d='M720,545 C720,545 565,435 565,332 C565,274 610,232 662,232 C694,232 712,250 720,268 C728,250 746,232 778,232 C830,232 875,274 875,332 C875,435 720,545 720,545 Z' fill='%23e11d48' opacity='0.85'/><path d='M720,515 C720,515 595,425 595,342 C595,295 630,262 672,262 C698,262 713,276 720,292 C727,276 742,262 768,262 C810,262 845,295 845,342 C845,425 720,515 720,515 Z' fill='%23fb7185' opacity='0.75'/><g fill='%23ffe4e6' opacity='0.78'><path d='M240,210 C240,210 195,178 195,148 C195,131 208,119 223,119 C232,119 238,124 240,129 C242,124 248,119 257,119 C272,119 285,131 285,148 C285,178 240,210 240,210 Z'/><path d='M1180,230 C1180,230 1132,196 1132,164 C1132,146 1146,133 1162,133 C1172,133 1178,138 1180,144 C1182,138 1188,133 1198,133 C1214,133 1228,146 1228,164 C1228,196 1180,230 1180,230 Z'/><path d='M330,740 C330,740 298,717 298,696 C298,684 308,675 319,675 C325,675 329,679 330,683 C331,679 335,675 341,675 C352,675 362,684 362,696 C362,717 330,740 330,740 Z'/><path d='M1110,730 C1110,730 1075,705 1075,682 C1075,669 1086,659 1098,659 C1105,659 1109,663 1110,667 C1111,663 1115,659 1122,659 C1134,659 1145,669 1145,682 C1145,705 1110,730 1110,730 Z'/></g><g><circle cx='180' cy='720' r='11' fill='%23fda4af'/><circle cx='210' cy='750' r='9' fill='%23fef08a'/><circle cx='520' cy='760' r='10' fill='%23f9a8d4'/><circle cx='920' cy='755' r='10' fill='%23fde047'/><circle cx='1250' cy='715' r='11' fill='%23fda4af'/></g></svg>");
+      background-size: cover;
+      background-position: center;
+      background-attachment: scroll;
+    }
+
+    #flowerRainContainer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .falling-flower {
+      position: absolute;
+      top: -50px;
+      user-select: none;
+      animation: flowerFall linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(244, 63, 94, 0.35));
+    }
+
+    @keyframes flowerFall {
+      0% {
+        transform: translateY(-40px) rotate(0deg) scale(0.85);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108dvh) rotate(540deg) scale(1.15);
+        opacity: 0.15;
+      }
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, rgba(4, 22, 12, 0.92) 0%, rgba(11, 59, 32, 0.9) 60%, rgba(20, 83, 45, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(74, 222, 128, 0.3);
+      color: #ffffff;
+      padding: calc(14px + var(--safe-top)) 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-title {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .topbar-title h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: #f0fdf4;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+
+    .topbar-title p {
+      font-size: 12.5px;
+      color: #86efac;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(7, 41, 22, 0.9);
+      color: #ecfdf5;
+      border: 1.5px solid var(--green-bright);
+      padding: 9px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+    }
+
+    .nav-pill-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(21, 128, 61, 0.9);
+    }
+
+    .nav-pill-btn:active,
+    .nav-pill-btn.btn-pressed {
+      background: linear-gradient(135deg, #eab308 0%, #facc15 100%) !important;
+      color: #05130a !important;
+      border-color: #fef08a !important;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.7) !important;
+    }
+
+    .profile-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green-main);
+      color: #04130a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .wrapper {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 14px 48px;
+    }
+    .panel {
+      background: linear-gradient(160deg, rgba(13, 35, 22, 0.86) 0%, rgba(6, 18, 11, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .question-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: #f0fdf4;
+      margin-bottom: 20px;
+      text-align: center;
+      overflow-wrap: break-word;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1.5px solid var(--green-bright);
+      border-radius: 14px;
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 14px 26px;
+      min-height: 48px;
+      background: linear-gradient(135deg, #0b361e 0%, #15803d 60%, #16a34a 100%);
+      color: #ffffff;
+      user-select: none;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+    }
+
+    button:active,
+    button.btn-pressed {
+      background: linear-gradient(135deg, #eab308 0%, #facc15 100%) !important;
+      color: #07140c !important;
+      border-color: #fef08a !important;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.72) !important;
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, rgba(7, 22, 13, 0.95) 0%, rgba(12, 38, 22, 0.95) 100%);
+      border-color: rgba(74, 222, 128, 0.4);
+      color: #bbf7d0;
+    }
+
+    .btn-small {
+      padding: 9px 15px;
+      min-height: 40px;
+      font-size: 13.5px;
+      border-radius: 10px;
+    }
+
+    .maral-card {
+      background: linear-gradient(165deg, rgba(76, 11, 43, 0.82) 0%, rgba(36, 6, 22, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid #fda4af;
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.45);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .maral-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff1f2;
+      text-shadow: 0 2px 14px rgba(251, 113, 133, 0.85);
+      margin-bottom: 22px;
+      overflow-wrap: break-word;
+    }
+
+    .maral-subbox {
+      background: rgba(255, 241, 242, 0.16);
+      border: 1.5px solid #fecdd3;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px auto 0;
+      max-width: 560px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff1f2;
+      overflow-wrap: break-word;
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.35);
+    } 
+
+     .flower-wrapped-btn {
+      position: relative;
+      background: linear-gradient(135deg, #be123c 0%, #e11d48 50%, #f43f5e 100%);
+      border: 2.5px solid #ffe4e6;
+      border-radius: 999px;
+      padding: 15px 32px;
+      min-height: 52px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow:
+        0 0 0 4px rgba(251, 113, 133, 0.35),
+        0 10px 26px rgba(225, 29, 72, 0.55);
+      margin: 12px 8px;
+    }
+
+    .flower-wrapped-btn::before {
+      content: "🌸💖🌺";
+      position: absolute;
+      top: -15px;
+      left: 14px;
+      font-size: 17px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    .flower-wrapped-btn::after {
+      content: "🌹💕🌷";
+      position: absolute;
+      bottom: -15px;
+      right: 14px;
+      font-size: 17px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    .flower-wrapped-btn:hover {
+      background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .form-box {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: #86efac;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      min-height: 48px;
+      font-size: 16px;
+      background: rgba(4, 14, 8, 0.9);
+      color: #f0fdf4;
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--yellow-bright);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.2);
+    }
+
+    .error-msg {
+      background: rgba(127, 29, 29, 0.6);
+      color: #fecaca;
+      border: 1px solid #f87171;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(5, 19, 11, 0.85);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #040d07;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid #14532d;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #facc15);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-question-box {
+      background: rgba(6, 22, 13, 0.88);
+      border: 1.5px solid rgba(74, 222, 128, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-q-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #f0fdf4;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+    
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      min-height: 52px;
+      font-size: 15px;
+      background: rgba(8, 28, 17, 0.9);
+      border: 1.5px solid rgba(74, 222, 128, 0.38);
+      border-radius: 14px;
+      color: #f0fdf4;
+      line-height: 1.4;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(22, 163, 74, 0.28);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+      font-weight: 800;
+      text-transform: lowercase;
+      flex-shrink: 0;
+    }
+
+    .option-btn:active .option-letter,
+    .option-btn.btn-pressed .option-letter {
+      background: #07140c;
+      color: #facc15;
+    }
+
+    .result-box {
+      text-align: center;
+      background: rgba(6, 24, 14, 0.9);
+      border: 2px solid var(--green-bright);
+      border-radius: 18px;
+      padding: 28px 20px;
+    }
+
+    .result-verdict {
+      font-size: 23px;
+      font-weight: 800;
+      color: #facc15;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      overflow-wrap: break-word;
+    }
+
+    .result-score {
+      font-size: 18px;
+      color: #bbf7d0;
+      margin-bottom: 22px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: rgba(6, 22, 13, 0.88);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card h4 {
+      font-size: 13px;
+      color: #86efac;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(74, 222, 128, 0.18);
+      font-size: 14px;
+    }
+
+    th {
+      background: rgba(4, 15, 9, 0.95);
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    tr:hover {
+      background: rgba(22, 163, 74, 0.12);
+    }
+
+    .badge-done {
+      background: rgba(22, 163, 74, 0.25);
+      color: #86efac;
+      border: 1px solid #22c55e;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-pending {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    
+    .detail-item {
+      background: rgba(5, 18, 11, 0.9);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      overflow-wrap: break-word;
+    }
+
+    .detail-correct {
+      border-left: 5px solid #22c55e;
+    }
+
+    .detail-wrong {
+      border-left: 5px solid #ef4444;
+    }
+
+    .comment-card {
+      background: rgba(6, 22, 13, 0.88);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      overflow-wrap: break-word;
+    }
+
+    .comment-author {
+      font-weight: 800;
+      color: #facc15;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .comment-meta {
+      font-size: 12px;
+      color: #86efac;
+      margin-bottom: 8px;
+    }
+
+    .comment-body {
+      color: #f0fdf4;
+      font-size: 15px;
+    }
+
+    .creator-watermark {
+      position: fixed;
+      left: calc(14px + env(safe-area-inset-left, 0px));
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 45;
+      background: rgba(5, 19, 11, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      color: #bbf7d0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: calc(10px + var(--safe-top)) 12px 10px;
+      }
+      .topbar-title h1 {
+        font-size: 17px;
+      }
+      .topbar-title p {
+        font-size: 11.5px;
+      }
+      .nav-pill-btn {
+        padding: 7px 11px;
+        font-size: 12.5px;
+        min-height: 36px;
+      }
+      .wrapper {
+        margin: 14px auto;
+        padding: 0 10px 44px;
+      }
+      .panel {
+        padding: 18px 14px;
+        border-radius: 16px;
+      }
+      .question-title {
+        font-size: 19.5px;
+        margin-bottom: 16px;
+      }
+      .btn-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .btn-row button {
+        width: 100%;
+      }
+      .maral-title {
+        font-size: 21px;
+      }
+      .maral-subbox {
+        font-size: 16px;
+        padding: 14px;
+      }
+      .flower-wrapped-btn {
+        width: calc(100% - 16px);
+        margin: 12px 8px;
+        padding: 14px 20px;
+        font-size: 16px;
+      }
+      .quiz-q-text {
+        font-size: 17px;
+      }
+      .option-btn {
+        padding: 12px 12px;
+        font-size: 14px;
+      }
+      .result-verdict {
+        font-size: 19.5px;
+      }
+      .creator-watermark {
+        font-size: 11.5px;
+        padding: 6px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="flowerRainContainer"></div>
+
+  <!-- Ýokarky zolak -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title">
+        <h1>Mekdep Informatika Portaly</h1>
+        <p>Mugallymlar we okuwçylar üçin döredilen interaktiw ulgamy</p>
+      </div>
+      <div class="header-actions">
+        <button class="nav-pill-btn" onclick="openNoticeModal()">
+          <span>📌 Bellik</span>
+        </button>
+        <button class="nav-pill-btn" onclick="openAdminLogin()">
+          <span class="profile-avatar">👤</span>
+          <span>Profil</span>
+        </button>
+        <button class="nav-pill-btn" onclick="openCommentsSection()">
+          <span>💬 Teswirler</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+    <main class="wrapper">
+
+    <!-- Bellik pildasy -->
+    <section id="noticeSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Bellik</div>
+      <h2 class="question-title" style="font-size:22px; line-height:1.5;">
+        Näsazlyk bolan ýagdaýynda düzen adama ýüz tutup bilersiňiz. Hemmäňize soraglarda üstünlik!
+      </h2>
+      <div class="btn-row">
+        <button onclick="closeNoticeModal()">Bolýar</button>
+      </div>
+    </section>
+
+    <!-- 3–6-NJY TALAP: BAŞ SAHYPA -> "Salam hoş geldiňiz" + "Informatika hepdeliginde siz näme taýýarladyňyz?" -->
+    <section id="weekMainSection" class="panel" style="text-align:center;">
+      <div class="step-badge">Salam hoş geldiňiz</div>
+      <h2 class="question-title">Informatika hepdeliginde siz näme taýýarladyňyz?</h2>
+      <div class="btn-row">
+        <button onclick="handleWeekPreparedYes()">Howwa taýýarladym</button>
+        <button onclick="handleWeekPreparingNow()">Inni taýýarlap otyryn</button>
+        <button onclick="goToQuizCheckPrompt()">Taýýarlamok</button>
+      </div>
+    </section>
+
+    <!-- 4-NJI TALAP: "Howwa taýýarladym" -> "Siz öz taýýarlan zadyňyz barada gürrüň berip bilersiňmi?" -->
+    <section id="weekTalkPromptSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Informatika hepdeligi</div>
+      <h2 class="question-title">Siz öz taýýarlan zadyňyz barada gürrüň berip bilersiňmi?</h2>
+      <div class="btn-row">
+        <button onclick="goToMaketCommentsPrompt()">Howwa</button>
+        <button onclick="goToQuizCheckPrompt()">Ýok</button>
+        <button onclick="goToTeacherSeeCommentsPrompt()">Men mugallym</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="goHome()">Yza</button>
+      </div>
+    </section>
+
+    <!-- 4-NJI TALAP: "Howwa" -> "Siz öz taýýarlan makediňizi teswirlerde görkezip bilersiňizmi?" -->
+    <section id="maketCommentsPromptSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Makedi görkezmek</div>
+      <h2 class="question-title">Siz öz taýýarlan makediňizi teswirlerde görkezip bilersiňizmi?</h2>
+      <div class="btn-row">
+        <button onclick="openCommentsSection()">Howwa</button>
+        <button onclick="goToQuizCheckPrompt()">Ýok</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="handleWeekPreparedYes()">Yza</button>
+      </div>
+    </section>
+
+    <!-- 4-NJI TALAP: "Men mugallym" -> "Onno mugallym siz teswirlerde taýýarlanan zatlary görüp bilersiňiz!" -->
+    <section id="teacherSeeCommentsSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Mugallym üçin</div>
+      <h2 class="question-title">Onno mugallym siz teswirlerde taýýarlanan zatlary görüp bilersiňiz!</h2>
+      <div class="btn-row">
+        <button onclick="openCommentsSection()">Häzir görjek</button>
+        <button onclick="goToQuizCheckPrompt()">Soňra görerin</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="handleWeekPreparedYes()">Yza</button>
+      </div>
+    </section>
+
+    <!-- 5-NJI TALAP: "Inni taýýarlap otyryn" -> "Siz öz taýýarlaýan zadyňyzy teswirlerde görkezip bilersiňizmi?" -->
+    <section id="preparingCommentsPromptSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Taýýarlamak tapgyry</div>
+      <h2 class="question-title">Siz öz taýýarlaýan zadyňyzy teswirlerde görkezip bilersiňizmi?</h2>
+      <div class="btn-row">
+        <button onclick="openCommentsSection()">Howwa, görkezip bilýän</button>
+        <button onclick="goToQuizCheckPrompt()">Ýok, soň görkezerin</button>
+        <button onclick="goToQuizCheckPrompt()">Eýýäm görkezdim</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="goHome()">Yza</button>
+      </div>
+    </section>
+
+    <!-- 4, 5, 6, 7-NJI TALAP: "Informatikadan nähili bilýäniňizi barlap göreliňmi?!" -> "Geçeli" -->
+    <section id="quizCheckPromptSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Onno siz bilen testlere geçeliňmi?</div>
+      <h2 class="question-title">Informatikadan nähili bilýäniňizi barlap göreliňmi?!</h2>
+      <div class="btn-row">
+        <button onclick="goToRoleSelection()">Geçeli</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="goHome()">Baş sahypa</button>
+      </div>
+    </section>
+
+    <!-- ROL SAÝLAMAK: "siz mugallymmy ýa okuwçy?" -->
+    <section id="roleSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">1-nji ädim</div>
+      <h2 class="question-title">siz mugallymmy ýa okuwçy?</h2>
+      <div class="btn-row">
+        <button onclick="openTeacherLogin()">Mugallym</button>
+        <button onclick="openStudentFlow()">Okuwçy</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="goHome()">Baş sahypa</button>
+      </div>
+    </section>
+
+    <!-- 1-NJI TALAP: MUGALLYM GIRIŞI (Username: Ady.FamilýaBaşHarplary, Password: 4 harp + 4 san) -->
+    <section id="teacherLoginSection" class="panel hidden">
+      <div class="step-badge">Giriş bölümi</div>
+      <h2 class="question-title">Ulgama girmek</h2>
+      <div class="form-box">
+        <div id="teacherLoginError" class="error-msg"></div>
+
+        <div class="form-group">
+          <label for="teacherUsername">Username</label>
+          <input type="text" id="teacherUsername" autocomplete="off" autocapitalize="words">
+        </div>
+
+        <div class="form-group">
+          <label for="teacherPassword">Password</label>
+          <input type="password" id="teacherPassword" autocomplete="off">
+        </div>
+
+        <div class="btn-row">
+          <button onclick="loginTeacher()">Girmek</button>
+          <button class="btn-secondary" onclick="goToRoleSelection()">Yza</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 55-NJI ULANYJY (MARAL) ÜÇIN SÖÝGI FONLY ROMANTIK BÖLÜM -->
+    <section id="maralSection" class="panel maral-card hidden">
+      <div id="maralStep1">
+        <h2 class="maral-title">Seniň üçin aýratyn:)</h2>
+        <div class="btn-row">
+          <button class="flower-wrapped-btn" onclick="maralNextStep(2)">dowam</button>
+        </div>
+      </div>
+
+      <div id="maralStep2" class="hidden">
+        <h2 class="maral-title">Haçan meniň sözimi aljak we maňa bolýar diýjek??</h2>
+        <div class="btn-row" id="maralChoiceButtons">
+          <button id="maralTodayBtn" class="flower-wrapped-btn" onclick="maralChooseToday()">şugün</button>
+          <button id="maralWeekBtn" class="flower-wrapped-btn" onclick="maralHideWeekBtn()">bir hepdeden soň</button>
+        </div>
+      </div>
+
+      <div id="maralStep3" class="hidden">
+        <h2 class="maral-title">Maňa jogabyňy instagramda aýtjakmy ýa-da nomerime sms ýazjakmy?</h2>
+        <div class="btn-row">
+          <button class="flower-wrapped-btn" onclick="maralShowContact('instagram')">Instagram</button>
+          <button class="flower-wrapped-btn" onclick="maralShowContact('sms')">SMS</button>
+        </div>
+        <div id="maralContactOutput" class="maral-subbox hidden"></div>
+      </div>
+    </section>
+
+    <!-- OKUWÇY SYNPLARY WE ADY-FAMILIÝASY -->
+    <section id="studentSetupSection" class="panel hidden" style="text-align:center;">
+      <div class="step-badge">Okuwçy bölümi</div>
+
+      <div id="studentGradeStep">
+        <h2 class="question-title">Siz haýsy klasda okaýarsyňyz?</h2>
+        <div class="btn-row">
+          <button onclick="selectStudentGrade(10)">10</button>
+          <button onclick="selectStudentGrade(11)">11</button>
+          <button onclick="selectStudentGrade(12)">12</button>
+        </div>
+      </div>
+      
+      <div id="studentNameStep" class="hidden">
+        <h2 class="question-title">Adyňyzy we familýaňyžy ýazyň!</h2>
+        <div class="form-box" style="text-align:left;">
+          <div id="studentNameError" class="error-msg"></div>
+          <div class="form-group">
+            <label for="studentFullName">Adyňyz we familýaňyz</label>
+            <input type="text" id="studentFullName" autocomplete="off" autocapitalize="words">
+          </div>
+          <div class="btn-row">
+            <button onclick="startStudentQuiz()">Teste başlamak</button>
+            <button class="btn-secondary" onclick="openStudentFlow()">Yza</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-secondary btn-small" onclick="goHome()">Baş sahypa</button>
+      </div>
+    </section>
+
+    <!-- TEST EKRANY -->
+    <section id="quizSection" class="panel hidden">
+      <div class="quiz-topbar">
+        <div>
+          <strong id="quizParticipantLabel" style="color:#facc15; font-size:16px;"></strong>
+          <div id="quizSubLabel" style="font-size:13px; color:#86efac;"></div>
+        </div>
+        <div id="quizCounterBadge" class="step-badge" style="margin-bottom:0;">Sorag 1 / 15</div>
+        <div class="quiz-progress-bar">
+          <div id="quizProgressFill" class="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-question-box">
+        <div id="quizQuestionText" class="quiz-q-text">Sorag teksti</div>
+      </div>
+
+      <div id="quizOptionsContainer" class="options-grid"></div>
+    </section>
+
+    <!-- TEST NETIJESI -->
+    <section id="quizResultSection" class="panel hidden">
+      <div class="result-box">
+        <div class="step-badge">Synag tamamlandy</div>
+        <h2 id="resultVerdictText" class="result-verdict"></h2>
+        <p id="resultScoreText" class="result-score"></p>
+        <div class="btn-row">
+          <button onclick="goHome()">Baş sahypa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PROFIL GIRIŞI (mmkkddss / 8055mc9361) -->
+    <section id="adminLoginSection" class="panel hidden">
+      <div class="step-badge">Profil girişi</div>
+      <h2 class="question-title">Gözegçi profiline girmek</h2>
+      <div class="form-box">
+        <div id="adminLoginError" class="error-msg"></div>
+        <div class="form-group">
+          <label for="adminUsername">Adyňyz (Username)</label>
+          <input type="text" id="adminUsername" autocomplete="off" autocapitalize="none">
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Koduňyz (Password)</label>
+          <input type="password" id="adminPassword" autocomplete="off" autocapitalize="none">
+        </div>
+        <div class="btn-row">
+          <button onclick="loginAdmin()">Girmek</button>
+          <button class="btn-secondary" onclick="goHome()">Baş sahypa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN HASABAT PANELI -->
+    <section id="adminDashboardSection" class="panel hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+        <div>
+          <div class="step-badge" style="margin-bottom:6px;">Profil: mmkkddss</div>
+          <h2 id="adminPanelHeading" style="font-size:21px; color:#f0fdf4;">Gözegçilik we Netije Paneli</h2>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn-secondary btn-small" onclick="renderAdminDashboard()">Täzele</button>
+          <button class="btn-small" onclick="goHome()">Baş sahypa</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button id="tabTeachersBtn" class="btn-small" onclick="switchAdminTab('teachers')">Mugallymlar (54)</button>
+        <button id="tabStudentsBtn" class="btn-secondary btn-small" onclick="switchAdminTab('students')">Okuwçylaryň netijeleri</button>
+      </div>
+      
+            <div id="adminStatsContainer" class="admin-stats"></div>
+
+      <div id="adminTeachersView">
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Mugallymyň ady we familiýasy</th>
+                <th>Username</th>
+                <th>Ýagdaýy</th>
+                <th>Dogry jogap</th>
+                <th>Jikme-jik</th>
+              </tr>
+            </thead>
+            <tbody id="adminTeachersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminStudentsView" class="hidden">
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Okuwçynyň ady we familiýasy</th>
+                <th>Synpy</th>
+                <th>Dogry jogap</th>
+                <th>Jemi sorag</th>
+                <th>Wagty</th>
+                <th>Jogaplary gör</th>
+              </tr>
+            </thead>
+            <tbody id="adminStudentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="adminDetailView" class="hidden" style="margin-top:18px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <h3 id="adminDetailTitle" style="color:#facc15; font-size:18px;"></h3>
+          <button class="btn-secondary btn-small" onclick="closeAdminDetail()">Sanawa dolan</button>
+        </div>
+        <div id="adminDetailList"></div>
+      </div>
+    </section>
+
+    <!-- TESWIRLER BÖLÜMI -->
+    <section id="commentsSection" class="panel hidden">
+      <div class="step-badge">Teswirler</div>
+      <h2 class="question-title">Teswir galdyrmak we okamak</h2>
+
+      <div class="form-box" style="margin-bottom:24px;">
+        <div id="commentError" class="error-msg"></div>
+
+        <div id="commentNameStep">
+          <div class="form-group">
+            <label for="commentAuthorName">Ilki adyňyzy ýazyň:</label>
+            <input type="text" id="commentAuthorName" autocomplete="off" autocapitalize="words">
+          </div>
+          <div class="btn-row">
+            <button onclick="unlockCommentWriting()">Dowam etmek</button>
+            <button class="btn-secondary" onclick="goHome()">Baş sahypa</button>
+          </div>
+        </div>
+
+        <div id="commentWriteStep" class="hidden">
+          <div style="background:rgba(22, 163, 74, 0.16); border:1px solid rgba(74, 222, 128, 0.45); color:#bbf7d0; padding:10px 14px; border-radius:10px; margin-bottom:14px; font-weight:700;">
+            Adyňyz tassyklandy: <span id="confirmedCommentAuthor" style="color:#facc15;"></span>
+          </div>
+          <div class="form-group">
+            <label for="commentTextInput">Teswiriňizi ýazyň:</label>
+            <textarea id="commentTextInput" autocomplete="off"></textarea>
+          </div>
+          <div class="btn-row">
+            <button onclick="publishComment()">Teswir ugratmak</button>
+            <button class="btn-secondary btn-small" onclick="resetCommentNameStep()">Ady üýtgetmek</button>
+            <button class="btn-secondary btn-small" onclick="goHome()">Baş sahypa</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="commentsListContainer"></div>
+    </section>
+
+  </main>
+
+  <div id="creatorBadge" class="creator-watermark">Düzen: Çaryýew Mukaddes</div>
+
+  <script>
+    // =========================================================================
+    // 1. TÜRKMEN ELIPBIÝI WE AWTOMATIK USERNAME + PASSWORD DÖREDIJI
+    //    Türkmen elipbiýi (30 harp):
+    //    1:A, 2:B, 3:Ç, 4:D, 5:E, 6:Ä, 7:F, 8:G, 9:H, 10:I,
+    //    11:J, 12:Ž, 13:K, 14:L, 15:M, 16:N, 17:Ň, 18:O, 19:Ö, 20:P,
+    //    21:R, 22:S, 23:Ş, 24:T, 25:U, 26:Ü, 27:W, 28:Y, 29:Ý, 30:Z
+    // =========================================================================
+    const tkAlphabetRank = {
+      "a": 1,  "b": 2,  "ç": 3,  "d": 4,  "e": 5,  "ä": 6,  "f": 7,  "g": 8,  "h": 9,  "i": 10,
+      "j": 11, "ž": 12, "k": 13, "l": 14, "m": 15, "n": 16, "ň": 17, "o": 18, "ö": 19, "p": 20,
+      "r": 21, "s": 22, "ş": 23, "t": 24, "u": 25, "ü": 26, "w": 27, "y": 28, "ý": 29, "z": 30
+    };
+
+    function getLetterPos(ch) {
+      if (!ch) return 0;
+      return tkAlphabetRank[ch.toLowerCase()] || 0;
+    }
+
+    function buildTeacherCredentials(surname, givenName) {
+      const fam = surname.trim();
+      const ad = givenName.trim();
+
+      // Username: Ady.FamilýaBaşHarplary (meselem: Ogulgerek.A ýa-da Ajaýyp.A)
+      const famFirst = fam.charAt(0).toUpperCase();
+      const username = `${ad}.${famFirst}`;
+
+      // 4 harp: adynyň başyndaky harpy + adynyň soňundaky harpy + familýasynyň başyndaky harpy + familýasynyň soňundaky harpy
+      const adFirstChar = ad.charAt(0).toLowerCase();
+      const adLastChar = ad.charAt(ad.length - 1).toLowerCase();
+      const famFirstChar = fam.charAt(0).toLowerCase();
+      const famLastChar = fam.charAt(fam.length - 1).toLowerCase();
+      const fourLetters = `${adFirstChar}${adLastChar}${famFirstChar}${famLastChar}`;
+
+      // San bölegi: adynyň 2-3-4-nji harplarynyň türkmen elipbiýindäki belgileri
+      const p2 = getLetterPos(ad.charAt(1));
+      const p3 = getLetterPos(ad.charAt(2));
+      const p4 = getLetterPos(ad.charAt(3));
+      const numberPart = `${p2}${p3}${p4}`;
+
+      const password = `${fourLetters}${numberPart}`;
+      return { username, password, fourLetters, numberPart };
+    }
+    
+    // Asly 54 mugallym (Familýasy, Ady) + 55-nji Maral
+    const rawTeachers = [
+      { id: 1,  surname: "Amanaliýewa",   givenName: "Ajaýyp" },
+      { id: 2,  surname: "Annamuhammedowa", givenName: "Dünýägözel" },
+      { id: 3,  surname: "Bakyýewa",      givenName: "Gülnar" },
+      { id: 4,  surname: "Pirowa",        givenName: "Aknur" },
+      { id: 5,  surname: "Ataýewa",       givenName: "Jennet" },
+      { id: 6,  surname: "Öwezgeldiýewa", givenName: "Akbegenç" },
+      { id: 7,  surname: "Orazmyradowa",  givenName: "Çynar" },
+      { id: 8,  surname: "Mergenowa",     givenName: "Näzgül" },
+      { id: 9,  surname: "Gurbannazarowa",givenName: "Bägül" },
+      { id: 10, surname: "Mämişowa",      givenName: "Annadursun" },
+      { id: 11, surname: "Kliçowa",       givenName: "Gülşat" },
+      { id: 12, surname: "Artykowa",      givenName: "Gülşat" },
+      { id: 13, surname: "Jepbarowa",     givenName: "Sona" },
+      { id: 14, surname: "Atanowa",       givenName: "Şasenem" },
+      { id: 15, surname: "Arapowa",       givenName: "Aýgül" },
+      { id: 16, surname: "Diniýewa",      givenName: "Tylla" },
+      { id: 17, surname: "Amandurdyýewa", givenName: "Arzygül" },
+      { id: 18, surname: "Begenjowa",     givenName: "Tawus" },
+      { id: 19, surname: "Hallyýewa",     givenName: "Aýnur" },
+      { id: 20, surname: "Nedirowa",      givenName: "Täçjan" },
+      { id: 21, surname: "Baýrammuhammedow", givenName: "Kerim" },
+      { id: 22, surname: "Amanowa",       givenName: "Mähri" },
+      { id: 23, surname: "Kerimowa",      givenName: "Şasenem" },
+      { id: 24, surname: "Akgaýewa",      givenName: "Mährijemal" },
+      { id: 25, surname: "Ezizowa",       givenName: "Aýjahan" },
+      { id: 26, surname: "Şaferowa",      givenName: "Ýelena" },
+      { id: 27, surname: "Saparowa",      givenName: "Ogulbagt" },
+      { id: 28, surname: "Gurbanglyçewa", givenName: "Akşa" },
+      { id: 29, surname: "Hemraýewa",     givenName: "Merjen" },
+      { id: 30, surname: "Rejebowa",      givenName: "Gunça" },
+      { id: 31, surname: "Gurbanmyradow", givenName: "Bagtyýar" },
+      { id: 32, surname: "Şiriýewa",      givenName: "Gülbahar" },
+      { id: 33, surname: "Şiriýewa",      givenName: "Bibijan" },
+      { id: 34, surname: "Aşyrgylyjowa", givenName: "Ogultäç" },
+      { id: 35, surname: "Babakuliýewa",  givenName: "Gülçinar" },
+      { id: 36, surname: "Nepesowa",      givenName: "Gülälek" },
+      { id: 37, surname: "Çäşemowa",      givenName: "Nurjahan" },
+      { id: 38, surname: "Baýnepesowa",   givenName: "Sülgün" },
+      { id: 39, surname: "Baýramgulyýewa",givenName: "Züleýha" },
+      { id: 40, surname: "Geldiýewa",     givenName: "Sonagül" },
+      { id: 41, surname: "Gajarowa",      givenName: "Aýbölek" },
+      { id: 42, surname: "Kliçow",        givenName: "Gylyç" },
+      { id: 43, surname: "Annamyradowa",  givenName: "Jeren" },
+      { id: 44, surname: "Amanowa",       givenName: "Ogulgerek" },
+      { id: 45, surname: "Öwezmämmedow",  givenName: "Ylýas" },
+      { id: 46, surname: "Jumamyradowa",  givenName: "Abadan" },
+      { id: 47, surname: "Bäşimowa",      givenName: "Orazjahan" },
+      { id: 48, surname: "Abdyrahmanow",  givenName: "Hojamämmet" },
+      { id: 49, surname: "Nepesow",       givenName: "Rahym" },
+      { id: 50, surname: "Muhammetgulyýewa", givenName: "Eneş" },
+      { id: 51, surname: "Annameredowa",  givenName: "Altyngözel" },
+      { id: 52, surname: "Rozyýewa",      givenName: "Swetlana" },
+      { id: 53, surname: "Kuliýewa",      givenName: "Laçyn" },
+      { id: 54, surname: "Halowa",        givenName: "Gülnar" }
+    ];
+
+    const teachersList = rawTeachers.map((t) => {
+      const creds = buildTeacherCredentials(t.surname, t.givenName);
+      return {
+        id: t.id,
+        fullName: `${t.surname} ${t.givenName}`,
+        username: creds.username,
+        password: creds.password,
+        isSpecial55: false
+      };
+    });
+
+    // 55-nji ulanyjy (Maral)
+    teachersList.push({
+      id: 55,
+      fullName: "Maral",
+      username: "Maral",
+      password: "mm_scmrl8743",
+      isSpecial55: true
+    });
+
+    // =========================================================================
+    // 2. TEST SORAGLARY BINÝADY (a, b, ç, d, e 5 wariant bilen)
+    // =========================================================================
+    const optionLetters = ["a", "b", "ç", "d", "e"];
+
+    const teacherCoreQuestions = [
+      {
+        q: "Kompýuteriň merkezi prosessorynyň (CPU) esasy wezipesi nämeden ybarat?",
+        options: ["Programma buýruklaryny ýerine ýetirmek we hasaplamalary dolandyrmak", "Diňe suratlary ekranda görkezmek", "Faýllary hemişelik saklamak", "Internet kabelini birikdirmek", "Klawiaturanyň düwmelerini ýagtylandyrmak"],
+        correct: 0
+      },
+      {
+        q: "1 baýt maglumat näçe bite deňdir?",
+        options: ["2 bit", "4 bit", "8 bit", "16 bit", "32 bit"],
+        correct: 2
+      },
+      {
+        q: "Operatiw ýadyň (RAM) hemişelik ýatdan (SSD/HDD) esasy tapawudy nämede?",
+        options: ["RAM diňe ses faýllaryny saklaýar", "Tok öçende RAM-daky maglumatlar pozulýar", "RAM internet tizligini kesgitleýär", "RAM monitora birikdirilýär", "Hiç hili tapawudy ýok"],
+        correct: 1
+      },
+      {
+        q: "Ikilik (dwoýyçny) hasaplama ulgamynda haýsy sifrler ulanylýar?",
+        options: ["1 we 2", "0 we 1", "0-dan 7-ä çenli", "0-dan 9-a çenli", "A we B harplary"],
+        correct: 1
+      },
+      {
+        q: "HTML diliniň web sahypadaky esasy wezipesi näme?",
+        options: ["Web sahypanyň gurluşyny we mazmunyny döretmek", "Kompýuteri wiruslardan goramak", "Operasion ulgamy gurnamak", "Wi-Fi parolyny üýtgetmek", "Printeri sazlamak"],
+        correct: 0
+      },
+      {
+        q: "Web sahypalara reňk, şrift we dizaýn bermek üçin haýsy tehnologiýa ulanylýar?",
+        options: ["SQL", "CSS", "BIOS", "FTP", "MP3"],
+        correct: 1
+      },
+      {
+        q: "Web sahypany interaktiw we hereketli etmek üçin ulanylýan programma dili haýsy?",
+        options: ["JavaScript", "Pascal", "HTML", "TXT", "JPEG"],
+        correct: 0
+      },
+      {
+        q: "Domen atlaryny (meselem, example.com) sanly IP-adreslere öwürýän ulgam näme?",
+        options: ["USB", "DNS", "CPU", "HDMI", "PDF"],
+        correct: 1
+      },
+      {
+        q: "Aşakdakylaryň haýsysy operasion ulgam (OS) hasaplanýar?",
+        options: ["Microsoft Word", "Google Chrome", "Linux", "Adobe Photoshop", "WinRAR"],
+        correct: 2
+      },
+      {
+        q: "Algoritmiň kesgitlemesi haýsy jogapda dogry berlen?",
+        options: ["Kompýuteriň daşky korpusy", "Meseläni çözmek üçin yzygiderli we anyk ädimler toplumy", "Internet brauzeriniň ady", "Monitor ekranynyň ölçegi", "Klawiaturanyň dil sazlamasy"],
+        correct: 1
+      },
+      {
+        q: "Maglumatlary giriziji enjam (Input device) haýsy?",
+        options: ["Printer", "Monitor", "Klawiatura", "Kolonka (dinamik)", "Proýektor"],
+        correct: 2
+      },
+      {
+        q: "1 Kilobaýt (KB) takmynan näçe baýta deňdir?",
+        options: ["100 baýt", "512 baýt", "1024 baýt", "2048 baýt", "10000 baýt"],
+        correct: 2
+      },
+      {
+        q: "Elektron tablisalar bilen işlemek üçin niýetlenen programma haýsy?",
+        options: ["Microsoft Excel", "Paint", "Windows Media Player", "Notepad", "Calculator"],
+        correct: 0
+      },
+      {
+        q: "Maglumatlar binýadynda (Database) her setiri ýeke-täk kesgitleýän açar näme diýlip atlandyrylýar?",
+        options: ["Foreign Key", "Primary Key (Ilkinji açar)", "Public Key", "Shift Key", "Space Key"],
+        correct: 1
+      },
+      {
+        q: "Kiberhowpsuzlykda iň ygtybarly parol haýsy talaba laýyk gelmeli?",
+        options: ["Diňe doglan ýylyňyz bolmaly", "123456 bolmaly", "Baş we kiçi harplar, sanlar hem-de nyşanlar garyşdyrylan uzyn parol bolmaly", "Öz adyňyz bolmaly", "4 sany birmeňzeş san bolmaly"],
+        correct: 2
+      }
+    ];
+    
+    function buildGrade10Pool() {
+      const book8_9Topics = [
+        { q: "VIII–IX synp informatika kitabyna görä, informasiýa we informasiýa proseslerine nämeler degişli?", opts: ["Diňe suratlary çap etmek", "Informasiony ýygnamak, saklamak, işläp taýýarlamak we geçirmek", "Diňe kompýuteri ýuwmak", "Diňe klawiaturany süpürmek", "Diňe kabel çekmek"], c: 1 },
+        { q: "Kompýuteriň esasy gurluşyna nämeler girýär?", opts: ["Ulgamlaýyn blok, monitor, klawiatura we syçanjyk", "Diňe skaner we flaşka", "Diňe printer we proýektor", "Diňe modem we kulaklyk", "Diňe kamera we mikrofon"], c: 0 },
+        { q: "1 baýt näçe bite deňdir?", opts: ["4 bit", "8 bit", "10 bit", "16 bit", "2 bit"], c: 1 },
+        { q: "Tekst informasiýasyny işläp taýýarlamak üçin haýsy programma ulanylýar?", opts: ["MS Word / Tekst redaktory", "MS Paint", "Kalkulýator", "Ses ýazyjy", "Wideo oýnaýjy"], c: 0 },
+        { q: "Grafiki informasiýany döretmek we üýtgetmek üçin haýsy programma ulanylýar?", opts: ["Grafiki redaktor", "Elektron poçta", "Arhiwator", "Brauzer", "Kalkulýator"], c: 0 },
+        { q: "Faýl näme diýlip atlandyrylýar?", opts: ["Monitor ekranynyň reňki", "Diskde belli bir at bilen saklanýan maglumatlar toplumy", "Klawiaturanyň düwmesi", "Internet tizligi", "Tok simi"], c: 1 },
+        { q: "Katalog (papka) näme üçin ulanylýar?", opts: ["Faýllary tertipleşdirip saklamak üçin", "Ekrany öçürmek üçin", "Wirus döretmek üçin", "Sesini artdyrmak üçin", "Klawiaturany gulplamak üçin"], c: 0 },
+        { q: "Algoritmiň häsiýetleriniň biri haýsy?", opts: ["Çäklilik we düşnüklilik", "Bulaşyklyk", "Çäksiz gaýtalanmak", "Ýalňyşlyk", "Tötänleýinlik"], c: 0 },
+        { q: "Bellik (blok-shema) usulynda şert barlagy haýsy geometrik şekil bilen görkezilýär?", opts: ["Romb", "Tegelek", "Gönüburçluk", "Üçburçluk", "Çyzyk"], c: 0 },
+        { q: "Kompýuter wirusy näme?", opts: ["Kompýuteriň işine zyýan ýetirip bilýän zyýanly programma", "Monitor görnüşi", "Klawiatura düwmesi", "Surat formaty", "Tekst şrifti"], c: 0 }
+      ];
+
+      const pool = [];
+      for (let i = 0; i < 100; i++) {
+        if (i < book8_9Topics.length) {
+          pool.push({
+            q: book8_9Topics[i].q,
+            options: book8_9Topics[i].opts,
+            correct: book8_9Topics[i].c
+          });
+        } else if (i < 55) {
+          const bytes = (i - 8) * 2;
+          const bits = bytes * 8;
+          pool.push({
+            q: `${bytes} baýt maglumat näçe bite deňdir?`,
+            options: [`${bits - 8} bit`, `${bits} bit`, `${bits + 8} bit`, `${bytes * 4} bit`, `${bytes * 10} bit`],
+            correct: 1
+          });
+        } else {
+          const num = i - 50;
+          const bin = num.toString(2);
+          pool.push({
+            q: `Onluk hasaplama ulgamyndaky ${num} sany ikilik ulgamda nähili ýazylýar?`,
+            options: [bin, (num + 1).toString(2), (num + 2).toString(2), "1010101", "1100110"],
+            correct: 0
+          });
+        }
+      }
+      return pool;
+    }
+
+    function buildGrade11Pool() {
+      const book10_11Topics = [
+        { q: "X–XI synp informatika kitabyna laýyklykda, elektron tablisada (MS Excel) formula haýsy nyşan bilen başlaýar?", opts: ["=", "#", "@", "$", "&"], c: 0 },
+        { q: "Elektron tablisada setiriň we sütüniniň kesişýän ýeri näme diýlip atlandyrylýar?", opts: ["Öýjük (ýaçeýka)", "Katalog", "Slayd", "Abzas", "Kolontitul"], c: 0 },
+        { q: "HTML gipertekst belgileme dilinde web sahypanyň esasy görünýän mazmuny haýsy tegde ýerleşýär?", opts: ["<body>", "<title>", "<meta>", "<style>", "<script>"], c: 0 },
+        { q: "HTML-de iň uly sözbaşy tegini görkeziň:", opts: ["<h1>", "<h6>", "<h3>", "<h4>", "<h5>"], c: 0 },
+        { q: "Kompýuter modelirlemek nämeden ybarat?", opts: ["Obýektiň ýa-da hadysanyň kompýuter modelini döretmek we öwrenmek", "Diňe surat çekmek", "Diňe aýdym diňlemek", "Diňe wideo kesmek", "Diňe print etmek"], c: 0 },
+        { q: "Kompýuter torlarynyň esasy görnüşlerine haýsylary degişli?", opts: ["Lokal tor (LAN) we ählumumy tor (WAN)", "Diňe Bluetooth", "Diňe kabel", "Diňe ekran", "Diňe printer"], c: 0 },
+        { q: "Python programma dilinde ekrana maglumat çykarmak üçin haýsy funksiýa ulanylýar?", opts: ["print()", "scan()", "show()", "display()", "out()"], c: 0 },
+        { q: "Algoritmiň gurluşlaryna haýsylary degişli?", opts: ["Çyzykly, şertli we gaýtalanýan (siklik)", "Diňe çyzykly", "Diňe grafiki", "Diňe tekstli", "Diňe sanly"], c: 0 },
+        { q: "Multimedia tehnologiýasy nämäni birleşdirýär?", opts: ["Tekst, grafika, ses, wideo we animasiýany", "Diňe teksti", "Diňe sanlary", "Diňe tablisalary", "Diňe diagrammalary"], c: 0 },
+        { q: "1 Kilobaýt (KB) näçe baýta deňdir?", opts: ["1024 baýt", "1000 baýt", "512 baýt", "2048 baýt", "256 baýt"], c: 0 }
+      ];
+
+      const pool = [];
+      for (let i = 0; i < 150; i++) {
+        if (i < book10_11Topics.length) {
+          pool.push({
+            q: book10_11Topics[i].q,
+            options: book10_11Topics[i].opts,
+            correct: book10_11Topics[i].c
+          });
+        } else if (i < 80) {
+          const dec = 20 + i;
+          const bin = dec.toString(2);
+          pool.push({
+            q: `Ikilik ulgamdaky ${bin} sany onluk ulgamda näçä deňdir?`,
+            options: [`${dec - 2}`, `${dec - 1}`, `${dec}`, `${dec + 1}`, `${dec + 4}`],
+            correct: 2
+          });
+        } else {
+          const a = (i % 15) + 4;
+          const b = (i % 7) + 3;
+          const ans = a * b + 5;
+          pool.push({
+            q: `Algoritm hasaplamasynda x = ${a} we y = ${b} bolanda, x * y + 5 aňlatmasynyň bahasy näçä deň?`,
+            options: [`${ans - 5}`, `${ans}`, `${ans + 3}`, `${a + b + 5}`, `${a * b}`],
+            correct: 1
+          });
+        }
+      }
+      return pool;
+    }
+
+    function buildGrade12Pool() {
+      const book12Topics = [
+        { q: "XII synp «Informatika» okuw kitabyna görä, web konstruirlemegiň esaslarynda gipertekst salgylanma (gipersalgylanma) nämä hyzmat edýär?", opts: ["Sahypalaryň we bölümleriň arasynda geçişi amala aşyrmaga", "Kompýuteri öçürmäge", "Klawiaturany sazlamaga", "Diski formatlamaga", "Wirus pozmaga"], c: 0 },
+        { q: "Maglumatlar bazasynda (MB) maglumatlary gözlemekde näme formirlenýär?", opts: ["Talap (zapros)", "Surat", "Aýdym", "Şrift", "Çyzgy"], c: 0 },
+        { q: "Jemgyýeti maglumatlaşdyrmagyň esasy ugurlarynyň biri haýsy?", opts: ["Bilim ulgamyny, önümçiligi we dolandyryşy sanlylaşdyrmak we maglumatlaşdyrmak", "Kagyz ulanmagy artdyrmak", "Torlary öçürmek", "Arhiwleri ýapmak", "Hasaplamalary bes etmek"], c: 0 },
+        { q: "Kompýuterde modelleşdirmegiň esasy tapgyrlarynyň biri haýsy?", opts: ["Meseläni goýmak, modeli gurmak, kompýuter eksperimenti we netijäni seljermek", "Diňe faýly saklamak", "Diňe ekrany ýuwmak", "Diňe şrift saýlamak", "Diňe reňk çalyşmak"], c: 0 },
+        { q: "Web sahypany *.html giňeltmesinde saklamagyň maksady näme?", opts: ["Brauzeriň ony web sahypa hökmünde dogry açmagy we görkezmegi", "Faýly gizlemek", "Onuň göwrümini nola düşürmek", "Onuň adyny pozmak", "Onuň ulanylyşyny gadagan etmek"], c: 0 },
+        { q: "Onaltylyk (Hexadecimal) hasaplama ulgamynda 'F' harpy onluk ulgamda näçä deň?", opts: ["10", "12", "14", "15", "16"], c: 3 },
+        { q: "Algoritmiň netijelilik häsiýeti nämäni aňladýar?", opts: ["Belli sanly ädimden soň anyk netijä gelmegini", "Çäksiz işlemegini", "Maglumat almazlygyny", "Jogapsyz galmagyny", "Tötänleýin çykmagyny"], c: 0 },
+        { q: "Maglumat ulgamlarynda ulanyjynyň hakykylygyny barlamak üçin näme ulanylýar?", opts: ["Login we parol (autentifikasiýa)", "Diňe reňk", "Diňe şrift", "Diňe boşluk", "Diňe Enter"], c: 0 },
+        { q: "Relýasion maglumatlar bazasynda tablisalary baglanyşdyrmakda haýsy açar ulanylýar?", opts: ["Daşarky açar (Foreign Key)", "Boş açar", "Wagtlaýyn açar", "Reňk açary", "Ses açary"], c: 0 },
+        { q: "Logiki 'AND' (WE) amalynda 1 AND 1 netijesi näme bolýar?", opts: ["0", "1", "2", "Null", "False"], c: 1 }
+      ];
+
+      const pool = [];
+      for (let i = 0; i < 200; i++) {
+        if (i < book12Topics.length) {
+          pool.push({
+            q: book12Topics[i].q,
+            options: book12Topics[i].opts,
+            correct: book12Topics[i].c
+          });
+        } else if (i < 110) {
+          const dec = 120 + i * 3;
+          const hex = dec.toString(16).toUpperCase();
+          pool.push({
+            q: `Onluk ulgamdaky ${dec} sany onaltylyk (Hexadecimal) hasaplama ulgamynda näçä deňdir?`,
+            options: [hex, (dec + 1).toString(16).toUpperCase(), (dec - 1).toString(16).toUpperCase(), (dec + 16).toString(16).toUpperCase(), "FF"],
+            correct: 0
+          });
+        } else {
+          const x = 17 + (i % 25);
+          const y = 5 + (i % 6);
+          const modVal = x % y;
+          const floorVal = Math.floor(x / y);
+          const res = floorVal * 10 + modVal;
+          pool.push({
+            q: `(${x} // ${y}) * 10 + (${x} % ${y}) hasaplama aňlatmasynyň netijesi näçä deňdir?`,
+            options: [`${res - 2}`, `${res}`, `${res + 1}`, `${x + y}`, `${floorVal + modVal}`],
+            correct: 1
+          });
+        }
+      }
+      return pool;
+    }
+
+    const grade10Pool = buildGrade10Pool();
+    const grade11Pool = buildGrade11Pool();
+    const grade12Pool = buildGrade12Pool();
+
+    function pickRandomQuestions(pool, count) {
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    // =========================================================================
+    // 3. LOCALSTORAGE
+    // =========================================================================
+    const TEACHER_STORAGE_KEY = "mekdep_portaly_teacher_results_v3";
+    const STUDENT_STORAGE_KEY = "mekdep_portaly_student_results_v2";
+    const COMMENTS_STORAGE_KEY = "mekdep_portaly_comments_v2";
+
+    function loadTeacherResults() {
+      try {
+        const raw = localStorage.getItem(TEACHER_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveTeacherResult(teacherId, record) {
+      const all = loadTeacherResults();
+      all[teacherId] = record;
+      try {
+        localStorage.setItem(TEACHER_STORAGE_KEY, JSON.stringify(all));
+      } catch (e) {}
+    }
+
+    function loadStudentResults() {
+      try {
+        const raw = localStorage.getItem(STUDENT_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    
+    function saveStudentResult(record) {
+      const list = loadStudentResults();
+      list.unshift(record);
+      try {
+        localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function loadComments() {
+      try {
+        const raw = localStorage.getItem(COMMENTS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveComment(item) {
+      const list = loadComments();
+      list.unshift(item);
+      try {
+        localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. GÜLLER WE SARY DÜWME EFFEKTI
+    // =========================================================================
+    let isMaralActive = false;
+
+    function spawnFlowerShower(amount = 24) {
+      const container = document.getElementById("flowerRainContainer");
+      const romanticItems = ["🌸", "🌹", "💖", "🌺", "💕", "🌷", "❤️", "💐"];
+      for (let i = 0; i < amount; i++) {
+        const el = document.createElement("span");
+        el.className = "falling-flower";
+        el.textContent = romanticItems[Math.floor(Math.random() * romanticItems.length)];
+        el.style.left = Math.random() * 94 + "vw";
+        el.style.fontSize = (18 + Math.random() * 18) + "px";
+        const duration = 2.5 + Math.random() * 2.2;
+        el.style.animationDuration = duration + "s";
+        el.style.animationDelay = (Math.random() * 0.35) + "s";
+        container.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, (duration + 0.6) * 1000);
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+
+      btn.classList.add("btn-pressed");
+      setTimeout(() => {
+        btn.classList.remove("btn-pressed");
+      }, 280);
+
+      if (isMaralActive) {
+        spawnFlowerShower(22);
+      }
+    });
+
+    // =========================================================================
+    // 5. EKRAN GEÇIŞLERI WE INFORMATIKA HEPDELIGI SENARIÝASY
+    // =========================================================================
+    function hideAllSections() {
+      const ids = [
+        "noticeSection",
+        "weekMainSection",
+        "weekTalkPromptSection",
+        "maketCommentsPromptSection",
+        "teacherSeeCommentsSection",
+        "preparingCommentsPromptSection",
+        "quizCheckPromptSection",
+        "roleSection",
+        "teacherLoginSection",
+        "maralSection",
+        "studentSetupSection",
+        "quizSection",
+        "quizResultSection",
+        "adminLoginSection",
+        "adminDashboardSection",
+        "commentsSection"
+      ];
+      ids.forEach((id) => document.getElementById(id).classList.add("hidden"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openNoticeModal() {
+      isMaralActive = false;
+      document.body.classList.remove("maral-theme");
+      hideAllSections();
+      document.getElementById("noticeSection").classList.remove("hidden");
+    }
+
+    function closeNoticeModal() {
+      goHome();
+    }
+
+    function goHome() {
+      isMaralActive = false;
+      document.body.classList.remove("maral-theme");
+      hideAllSections();
+      document.getElementById("weekMainSection").classList.remove("hidden");
+    }
+
+    function handleWeekPreparedYes() {
+      hideAllSections();
+      document.getElementById("weekTalkPromptSection").classList.remove("hidden");
+    }
+
+    function goToMaketCommentsPrompt() {
+      hideAllSections();
+      document.getElementById("maketCommentsPromptSection").classList.remove("hidden");
+    }
+
+    function goToTeacherSeeCommentsPrompt() {
+      hideAllSections();
+      document.getElementById("teacherSeeCommentsSection").classList.remove("hidden");
+    }
+
+    function handleWeekPreparingNow() {
+      hideAllSections();
+      document.getElementById("preparingCommentsPromptSection").classList.remove("hidden");
+    }
+
+    function goToQuizCheckPrompt() {
+      hideAllSections();
+      document.getElementById("quizCheckPromptSection").classList.remove("hidden");
+    }
+
+    function goToRoleSelection() {
+      isMaralActive = false;
+      document.body.classList.remove("maral-theme");
+      hideAllSections();
+      document.getElementById("roleSection").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 6. MUGALLYM WE 55-NJI ULANYJY (MARAL) GIRIŞI
+    // =========================================================================
+    function openTeacherLogin() {
+      hideAllSections();
+      document.getElementById("teacherLoginError").style.display = "none";
+      document.getElementById("teacherUsername").value = "";
+      document.getElementById("teacherPassword").value = "";
+      document.getElementById("teacherLoginSection").classList.remove("hidden");
+    }
+
+    function loginTeacher() {
+      const rawUser = document.getElementById("teacherUsername").value.replace(/\s+/g, "").trim().toLowerCase();
+      const rawPass = document.getElementById("teacherPassword").value.trim();
+      const errBox = document.getElementById("teacherLoginError");
+
+      if (!rawUser || !rawPass) {
+        errBox.textContent = "Username we Password meýdançalaryny dolduryň!";
+        errBox.style.display = "block";
+        return;
+      }
+
+      const matched = teachersList.find((t) => {
+        const uMatch = t.username.replace(/\s+/g, "").trim().toLowerCase() === rawUser;
+        const pMatch = t.isSpecial55
+          ? (t.password === rawPass)
+          : (t.password.toLowerCase() === rawPass.toLowerCase());
+        return uMatch && pMatch;
+      });
+      
+      if (!matched) {
+        errBox.textContent = "Username ýa-da Password nädogry girizildi!";
+        errBox.style.display = "block";
+        return;
+      }
+
+      errBox.style.display = "none";
+
+      if (matched.isSpecial55) {
+        activateMaralExperience();
+        return;
+      }
+
+      startTeacherQuiz(matched);
+    }
+
+    // =========================================================================
+    // 7. 55-NJI ULANYJY (MARAL) AÝRATYN SENARIÝASY
+    // =========================================================================
+    function activateMaralExperience() {
+      isMaralActive = true;
+      document.body.classList.add("maral-theme");
+      hideAllSections();
+
+      document.getElementById("maralStep1").classList.remove("hidden");
+      document.getElementById("maralStep2").classList.add("hidden");
+      document.getElementById("maralStep3").classList.add("hidden");
+
+      document.getElementById("maralWeekBtn").classList.remove("hidden");
+      document.getElementById("maralTodayBtn").classList.remove("hidden");
+      document.getElementById("maralContactOutput").classList.add("hidden");
+
+      document.getElementById("maralSection").classList.remove("hidden");
+      spawnFlowerShower(34);
+    }
+
+    function maralNextStep(step) {
+      document.getElementById("maralStep1").classList.add("hidden");
+      document.getElementById("maralStep2").classList.add("hidden");
+      document.getElementById("maralStep3").classList.add("hidden");
+      document.getElementById(`maralStep${step}`).classList.remove("hidden");
+    }
+
+    function maralHideWeekBtn() {
+      document.getElementById("maralWeekBtn").classList.add("hidden");
+      document.getElementById("maralTodayBtn").classList.remove("hidden");
+    }
+
+    function maralChooseToday() {
+      maralNextStep(3);
+    }
+
+    function maralShowContact(type) {
+      const box = document.getElementById("maralContactOutput");
+      if (type === "instagram") {
+        box.textContent = "Meniň instagram accdym c_h_aryyev58 jogabyňa garaşýan";
+      } else {
+        box.textContent = "Meniň nomerim 61144483 jogabyňa garaşýan";
+      }
+      box.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 8. OKUWÇY SYNPY WE ADY-FAMILIÝASY
+    // =========================================================================
+    let selectedStudentGrade = null;
+
+    function openStudentFlow() {
+      hideAllSections();
+      selectedStudentGrade = null;
+      document.getElementById("studentGradeStep").classList.remove("hidden");
+      document.getElementById("studentNameStep").classList.add("hidden");
+      document.getElementById("studentNameError").style.display = "none";
+      document.getElementById("studentFullName").value = "";
+      document.getElementById("studentSetupSection").classList.remove("hidden");
+    }
+
+    function selectStudentGrade(grade) {
+      selectedStudentGrade = grade;
+      document.getElementById("studentGradeStep").classList.add("hidden");
+      document.getElementById("studentNameStep").classList.remove("hidden");
+    }
+
+    function startStudentQuiz() {
+      const fullName = document.getElementById("studentFullName").value.trim();
+      const err = document.getElementById("studentNameError");
+
+      if (!fullName) {
+        err.textContent = "Adyňyzy we familýaňyzy ýazyň!";
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+
+      let questions = [];
+      if (selectedStudentGrade === 10) {
+        questions = pickRandomQuestions(grade10Pool, 10);
+      } else if (selectedStudentGrade === 11) {
+        questions = pickRandomQuestions(grade11Pool, 15);
+      } else {
+        questions = pickRandomQuestions(grade12Pool, 20);
+      }
+
+      const numberedQuestions = questions.map((item, idx) => ({
+        q: `${idx + 1}. ${item.q}`,
+        options: item.options,
+        correct: item.correct
+      }));
+
+      activeQuiz = {
+        mode: "student",
+        grade: selectedStudentGrade,
+        participantName: fullName,
+        subtitle: `${selectedStudentGrade}-nji klas • Türkmen informatika kitaby`,
+        questions: numberedQuestions,
+        currentIndex: 0,
+        score: 0,
+        answersLog: []
+      };
+
+      hideAllSections();
+      document.getElementById("quizSection").classList.remove("hidden");
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 9. TEST HEREKETLENDIRIJI
+    // =========================================================================
+    let activeQuiz = null;
+
+    const studentLowMessages = [
+      "Hormatly okuwçymyz, bu gezek azrak dogry jogap tapyldy, ýöne gülküli ýeri ýok, kitaby biraz tijenip okasaňyz hökman ösersiňiz! 📚✨",
+      "Gynansak-da, jogaplaryň köpüsi nädogry boldy, ýöne ruhdan düşmäň, informatika kitabyny ünsli okap, täzeden synanyşyp görüň! 🌱😊",
+      "Az dogry jogap ýygnaňyz, sapaga biraz köpräk üns berseňiz, indiki synagda has gowy netije görkezersiňiz! 📖💪",
+      "Heniz başlangyç ädimde dursuňyz, okuw kitabynyň her sahypasyny höwes bilen okap, bilimiňizi berkidiň! 🌟📘",
+      "Bu gezek az jogap bilindi, ýöne her bir synag täze tejribedir, okamaga tijenip, özüňize ynanyň! 🙌🌻"
+    ];
+
+    const studentMidMessages = [
+      "Gowy başlangyç, okuw kitabyna ýene-de biraz tijenip, bilimiňizi hasam çuňlaşdyrsaňyz ajaýyp bolar! 📘👏",
+      "Ortaça netije görkezdiňiz, sapaklary yzygiderli gaýtalasaňyz, ýokary sekitlere ýetersiňiz! 🌱✨",
+      "Birnäçe soraga dogry jogap berdiňiz, okamaga dowam edip, galan bölekleri hem berkidiň! 📖🙂",
+      "Tagallaňyz gowy, informatika sapagyny söýüp okasaňyz, netijeleriňiz hasam beýik bolar! 💡🌟",
+      "Gowy synanyşyk boldy, kitapdaky mysallary köpräk işleseňiz, has ynamly jogap berersiňiz! 📝👍"
+    ];
+
+    const studentGoodMessages = [
+      "Berekella, gowy netije görkezdiňiz, ýene-de okamaga dowam ediň we bilimiňizi artdyryň! 🎉📘",
+      "Ajaýyp jogaplar, zehiniňiz we yhlaslylygyňyz guwandyryjy, okamaga dowam ediň! 🌟👏",
+      "Gowy bilýärsiňiz, şu depginde okamaga dowam etseňiz, uly üstünliklere ýetersiňiz! 🚀😊",
+      "Berekella, okuw kitabyny gowy özleşdiripsiňiz, indiki sapaklarda hem üstünlikler ýar bolsun! 📚✨",
+      "Tüweleme, gowy netije, ýene-de täze bilimleri öwrenmäge we okamaga dowam ediň! 🌻🙌"
+    ];
+
+    const studentHighMessages = [
+      "Berekella, örän ýokary netije, ýene-de okamaga dowam ediň we täze belentliklere ýetiň! 🏆🌟",
+      "Tüweleme, bilimiňiz örän gowy, şu yhlas bilen okamaga we öwrenmäge dowam ediň! 🎓✨",
+      "Ajaýyp üstünlik, zähmetiňiziň miwesi görünýär, ýene-de okamaga dowam ediň! 🌟👏",
+      "Berekella, informatika dersinden ökde ekeniňiz, hemişe şeýle öňe barberiň! 🚀📘",
+      "Gaty gowy netije, bilimiňizi hasam baýlaşdyrmak üçin okamaga dowam ediň! 🎉🌻"
+    ];
+
+    const studentPerfectMessages = [
+      "Berekella, ähli soraglaryň jogaplaryny dogry tapdyňyz, ýene-de okamaga dowam ediň, sizi tüýs ýürekden gutlaýan! 🏆🎉👏",
+      "Tüweleme, hemme soragyň hötdesinden geldiňiz, şu ajaýyp depginde okamaga dowam ediň, gutlaýan! 🌟🎓💖",
+      "Berekella, deňi-taýy ýok netije, ýene-de okamaga dowam ediň we hemişe öňde boluň, gutlaýan! 🚀🌺✨",
+      "Ajaýyp üstünlik, ähli jogaplar dogry, ýene-de okamaga dowam ediň, sizi gutlaýan! 💐🏆😊",
+      "Berekella, iň ýokary derejä ýetdiňiz, ýene-de okamaga dowam ediň, uly üstünlikler gutly bolsun! 🎉🌟🙌"
+    ];
+
+    function pickStudentVerdict(score, total) {
+      const ratio = score / total;
+      if (ratio === 1) {
+        return studentPerfectMessages[Math.floor(Math.random() * studentPerfectMessages.length)];
+      }
+      if (ratio >= 0.8) {
+        return studentHighMessages[Math.floor(Math.random() * studentHighMessages.length)];
+      }
+      if (ratio >= 0.6) {
+        return studentGoodMessages[Math.floor(Math.random() * studentGoodMessages.length)];
+      }
+      if (ratio >= 0.35) {
+        return studentMidMessages[Math.floor(Math.random() * studentMidMessages.length)];
+      }
+      return studentLowMessages[Math.floor(Math.random() * studentLowMessages.length)];
+    }
+    
+    function startTeacherQuiz(teacher) {
+      const qList = teacherCoreQuestions.map((item, idx) => ({
+        q: `${idx + 1}. ${item.q}`,
+        options: item.options,
+        correct: item.correct
+      }));
+
+      activeQuiz = {
+        mode: "teacher",
+        teacherId: teacher.id,
+        participantName: `${teacher.fullName} (${teacher.username})`,
+        subtitle: `Mugallym (#${teacher.id}) • 15 sany informatika testi`,
+        questions: qList,
+        currentIndex: 0,
+        score: 0,
+        answersLog: []
+      };
+
+      hideAllSections();
+      document.getElementById("quizSection").classList.remove("hidden");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const total = activeQuiz.questions.length;
+      const idx = activeQuiz.currentIndex;
+      const qObj = activeQuiz.questions[idx];
+
+      document.getElementById("quizParticipantLabel").textContent = activeQuiz.participantName;
+      document.getElementById("quizSubLabel").textContent = activeQuiz.subtitle;
+      document.getElementById("quizCounterBadge").textContent = `Sorag ${idx + 1} / ${total}`;
+      document.getElementById("quizProgressFill").style.width = `${((idx + 1) / total) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = qObj.q;
+
+      const optContainer = document.getElementById("quizOptionsContainer");
+      optContainer.innerHTML = "";
+
+      qObj.options.forEach((optText, optIndex) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${optionLetters[optIndex]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => submitQuizAnswer(optIndex);
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function submitQuizAnswer(chosenIndex) {
+      const idx = activeQuiz.currentIndex;
+      const qObj = activeQuiz.questions[idx];
+      const isCorrect = chosenIndex === qObj.correct;
+
+      if (isCorrect) {
+        activeQuiz.score += 1;
+      }
+
+      activeQuiz.answersLog.push({
+        question: qObj.q,
+        chosenIndex: chosenIndex,
+        chosenLetter: optionLetters[chosenIndex],
+        chosenText: qObj.options[chosenIndex],
+        correctIndex: qObj.correct,
+        correctLetter: optionLetters[qObj.correct],
+        correctText: qObj.options[qObj.correct],
+        isCorrect: isCorrect
+      });
+
+      if (activeQuiz.currentIndex + 1 < activeQuiz.questions.length) {
+        activeQuiz.currentIndex += 1;
+        setTimeout(() => {
+          renderCurrentQuestion();
+        }, 180);
+      } else {
+        setTimeout(() => {
+          finishQuiz();
+        }, 180);
+      }
+    }
+
+    function finishQuiz() {
+      const score = activeQuiz.score;
+      const total = activeQuiz.questions.length;
+      let verdict = "";
+
+      if (activeQuiz.mode === "teacher") {
+        if (score <= 4) {
+          verdict = "Siz informatikany täzeden okamaly!";
+        } else if (score <= 8) {
+          verdict = "Siz informatika sapagy köpräk okamaly!";
+        } else if (score <= 12) {
+          verdict = "Siz informatikadan gowy bilýärsiňiz!";
+        } else if (score <= 14) {
+          verdict = "Siz informatika sapakdan ökde!";
+        } else {
+          verdict = "Berekella, siz hemme soraglaryň jogaplaryny billiňiz, men sizi gutlaýan!";
+        }
+
+        saveTeacherResult(activeQuiz.teacherId, {
+          teacherId: activeQuiz.teacherId,
+          username: activeQuiz.participantName,
+          score: score,
+          total: total,
+          verdict: verdict,
+          completedAt: new Date().toLocaleString("tk-TM"),
+          details: activeQuiz.answersLog
+        });
+      } else {
+        verdict = pickStudentVerdict(score, total);
+
+        saveStudentResult({
+          id: Date.now() + "_" + Math.floor(Math.random() * 1000),
+          fullName: activeQuiz.participantName,
+          grade: activeQuiz.grade,
+          score: score,
+          total: total,
+          verdict: verdict,
+          completedAt: new Date().toLocaleString("tk-TM"),
+          details: activeQuiz.answersLog
+        });
+      }
+
+      hideAllSections();
+      document.getElementById("resultVerdictText").textContent = verdict;
+      document.getElementById("resultScoreText").textContent = `${activeQuiz.participantName} — ${total} soragdan ${score} sanysyna dogry jogap berdiňiz.`;
+      document.getElementById("quizResultSection").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 10. PROFIL (ADMIN: mmkkddss / 8055mc9361)
+    // =========================================================================
+    let currentAdminTab = "teachers";
+
+    function openAdminLogin() {
+      isMaralActive = false;
+      document.body.classList.remove("maral-theme");
+      hideAllSections();
+      document.getElementById("adminLoginError").style.display = "none";
+      document.getElementById("adminUsername").value = "";
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("adminLoginSection").classList.remove("hidden");
+    }
+
+    function loginAdmin() {
+      const u = document.getElementById("adminUsername").value.trim();
+      const p = document.getElementById("adminPassword").value.trim();
+      const err = document.getElementById("adminLoginError");
+
+      if (u === "mmkkddss" && p === "8055mc9361") {
+        err.style.display = "none";
+        currentAdminTab = "teachers";
+        renderAdminDashboard();
+      } else {
+        err.textContent = "Profil ady ýa-da kody nädogry!";
+        err.style.display = "block";
+      }
+    }
+    
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.getElementById("adminDetailView").classList.add("hidden");
+
+      if (tab === "teachers") {
+        document.getElementById("tabTeachersBtn").classList.remove("btn-secondary");
+        document.getElementById("tabStudentsBtn").classList.add("btn-secondary");
+        document.getElementById("adminTeachersView").classList.remove("hidden");
+        document.getElementById("adminStudentsView").classList.add("hidden");
+      } else {
+        document.getElementById("tabStudentsBtn").classList.remove("btn-secondary");
+        document.getElementById("tabTeachersBtn").classList.add("btn-secondary");
+        document.getElementById("adminStudentsView").classList.remove("hidden");
+        document.getElementById("adminTeachersView").classList.add("hidden");
+      }
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      hideAllSections();
+      document.getElementById("adminDetailView").classList.add("hidden");
+
+      const teacherResults = loadTeacherResults();
+      const studentResults = loadStudentResults();
+      const onlyTeachers = teachersList.filter((t) => !t.isSpecial55);
+
+      let completedTeachers = 0;
+      onlyTeachers.forEach((t) => {
+        if (teacherResults[t.id]) completedTeachers++;
+      });
+      const pendingTeachers = onlyTeachers.length - completedTeachers;
+
+      document.getElementById("adminStatsContainer").innerHTML = `
+        <div class="stat-card">
+          <h4>Mugallym (işledi / jemi)</h4>
+          <div class="stat-num">${completedTeachers} / ${onlyTeachers.length}</div>
+        </div>
+        <div class="stat-card">
+          <h4>İşläp görmedik mugallym</h4>
+          <div class="stat-num">${pendingTeachers}</div>
+        </div>
+        <div class="stat-card">
+          <h4>Test işlän okuwçy sany</h4>
+          <div class="stat-num">${studentResults.length}</div>
+        </div>
+      `;
+
+      const tBody = document.getElementById("adminTeachersTableBody");
+      tBody.innerHTML = "";
+      onlyTeachers.forEach((t) => {
+        const rec = teacherResults[t.id];
+        const tr = document.createElement("tr");
+        if (rec) {
+          tr.innerHTML = `
+            <td>${t.id}</td>
+            <td><strong>${t.fullName}</strong></td>
+            <td><code>${t.username}</code></td>
+            <td><span class="badge-done">İşledi (${rec.completedAt})</span></td>
+            <td><strong style="color:#facc15;">${rec.score} / ${rec.total}</strong></td>
+            <td><button class="btn-small" onclick="openAdminTeacherDetail(${t.id})">Soraglary gör</button></td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td>${t.id}</td>
+            <td>${t.fullName}</td>
+            <td><code>${t.username}</code></td>
+            <td><span class="badge-pending">İşläp görmedi</span></td>
+            <td>—</td>
+            <td style="color:#86efac; font-size:13px;">Maglumat ýok</td>
+          `;
+        }
+        tBody.appendChild(tr);
+      });
+
+      const sBody = document.getElementById("adminStudentsTableBody");
+      sBody.innerHTML = "";
+      if (studentResults.length === 0) {
+        sBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#86efac; padding:18px;">Entek hiç bir okuwçy test işläp görmedi.</td></tr>`;
+      } else {
+        studentResults.forEach((s, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td><strong>${s.fullName}</strong></td>
+            <td>${s.grade}-nji synp</td>
+            <td><strong style="color:#facc15;">${s.score}</strong></td>
+            <td>${s.total}</td>
+            <td>${s.completedAt}</td>
+            <td><button class="btn-small" onclick="openAdminStudentDetail('${s.id}')">Jogaplary gör</button></td>
+          `;
+          sBody.appendChild(tr);
+        });
+      }
+
+      if (currentAdminTab === "teachers") {
+        document.getElementById("adminTeachersView").classList.remove("hidden");
+        document.getElementById("adminStudentsView").classList.add("hidden");
+      } else {
+        document.getElementById("adminStudentsView").classList.remove("hidden");
+        document.getElementById("adminTeachersView").classList.add("hidden");
+      }
+
+      document.getElementById("adminDashboardSection").classList.remove("hidden");
+    }
+
+    function renderAnswersDetailList(titleText, detailsList) {
+      document.getElementById("adminTeachersView").classList.add("hidden");
+      document.getElementById("adminStudentsView").classList.add("hidden");
+      document.getElementById("adminDetailView").classList.remove("hidden");
+      document.getElementById("adminDetailTitle").textContent = titleText;
+
+      const listEl = document.getElementById("adminDetailList");
+      listEl.innerHTML = "";
+
+      detailsList.forEach((d) => {
+        const div = document.createElement("div");
+        div.className = `detail-item ${d.isCorrect ? "detail-correct" : "detail-wrong"}`;
+        div.innerHTML = `
+          <div style="font-weight:700; color:#f0fdf4; margin-bottom:6px;">${d.question}</div>
+          <div style="font-size:14px; color:${d.isCorrect ? "#86efac" : "#fca5a5"};">
+            Basan jogaby: <strong>${d.chosenLetter}) ${d.chosenText}</strong> ${d.isCorrect ? "✅ (Dogry)" : "❌ (Ýalňyş)"}
+          </div>
+          ${!d.isCorrect ? `<div style="font-size:14px; color:#facc15; margin-top:4px;">Dogry jogap: <strong>${d.correctLetter}) ${d.correctText}</strong></div>` : ""}
+        `;
+        listEl.appendChild(div);
+      });
+    }
+    
+    function openAdminTeacherDetail(teacherId) {
+      const results = loadTeacherResults();
+      const rec = results[teacherId];
+      if (!rec) return;
+      renderAnswersDetailList(
+        `${rec.username} (Mugallym) — ${rec.total} soragdan ${rec.score} dogry`,
+        rec.details
+      );
+    }
+
+    function openAdminStudentDetail(studentRecordId) {
+      const list = loadStudentResults();
+      const rec = list.find((item) => String(item.id) === String(studentRecordId));
+      if (!rec) return;
+      renderAnswersDetailList(
+        `${rec.fullName} (${rec.grade}-nji synp) — ${rec.total} soragdan ${rec.score} dogry`,
+        rec.details
+      );
+    }
+
+    function closeAdminDetail() {
+      document.getElementById("adminDetailView").classList.add("hidden");
+      if (currentAdminTab === "teachers") {
+        document.getElementById("adminTeachersView").classList.remove("hidden");
+      } else {
+        document.getElementById("adminStudentsView").classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 11. TESWIRLER BÖLÜMI
+    // =========================================================================
+    let verifiedCommentAuthor = "";
+
+    function openCommentsSection() {
+      isMaralActive = false;
+      document.body.classList.remove("maral-theme");
+      hideAllSections();
+      document.getElementById("commentError").style.display = "none";
+
+      if (verifiedCommentAuthor) {
+        document.getElementById("commentNameStep").classList.add("hidden");
+        document.getElementById("commentWriteStep").classList.remove("hidden");
+        document.getElementById("confirmedCommentAuthor").textContent = verifiedCommentAuthor;
+      } else {
+        document.getElementById("commentNameStep").classList.remove("hidden");
+        document.getElementById("commentWriteStep").classList.add("hidden");
+        document.getElementById("commentAuthorName").value = "";
+      }
+
+      document.getElementById("commentTextInput").value = "";
+      renderCommentsList();
+      document.getElementById("commentsSection").classList.remove("hidden");
+    }
+
+    function unlockCommentWriting() {
+      const nameVal = document.getElementById("commentAuthorName").value.trim();
+      const err = document.getElementById("commentError");
+      if (!nameVal) {
+        err.textContent = "Ilki öz adyňyzy ýazyň!";
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+      verifiedCommentAuthor = nameVal;
+      document.getElementById("confirmedCommentAuthor").textContent = verifiedCommentAuthor;
+      document.getElementById("commentNameStep").classList.add("hidden");
+      document.getElementById("commentWriteStep").classList.remove("hidden");
+    }
+
+    function resetCommentNameStep() {
+      verifiedCommentAuthor = "";
+      document.getElementById("commentError").style.display = "none";
+      document.getElementById("commentAuthorName").value = "";
+      document.getElementById("commentNameStep").classList.remove("hidden");
+      document.getElementById("commentWriteStep").classList.add("hidden");
+    }
+    
+    function publishComment() {
+      const err = document.getElementById("commentError");
+      if (!verifiedCommentAuthor) {
+        err.textContent = "Ilki öz adyňyzy ýazyň!";
+        err.style.display = "block";
+        return;
+      }
+
+      const textVal = document.getElementById("commentTextInput").value.trim();
+      if (!textVal) {
+        err.textContent = "Teswiriňizi boş goýmaň!";
+        err.style.display = "block";
+        return;
+      }
+
+      err.style.display = "none";
+      saveComment({
+        author: verifiedCommentAuthor,
+        text: textVal,
+        time: new Date().toLocaleString("tk-TM")
+      });
+
+      document.getElementById("commentTextInput").value = "";
+      renderCommentsList();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCommentsList() {
+      const list = loadComments();
+      const container = document.getElementById("commentsListContainer");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#86efac;">Entek teswir ýazylmady. Ilkinji bolup teswir galdyryň!</p>`;
+        return;
+      }
+
+      list.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "comment-card";
+        card.innerHTML = `
+          <div class="comment-author">${escapeHtml(c.author)}</div>
+          <div class="comment-meta">${escapeHtml(c.time)}</div>
+          <div class="comment-body">${escapeHtml(c.text)}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+  </script>
+
+</body>
+</html>
